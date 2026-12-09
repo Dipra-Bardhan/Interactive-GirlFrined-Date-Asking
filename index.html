@@ -1,35 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <link rel="stylesheet" href="./styles.css">
-        
-    </head> 
-    <body>
-        <div class="container">
-            <div >
-                <h1 class = "header_text">Do you wanna go out with me?</h1>
-                <h1 class = "header_text">Are you free tommorow?</h1>
-            </div>
-            <div class="gif_container">
-                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDdtZ2JiZDR0a3lvMWF4OG8yc3p6Ymdvd3g2d245amdveDhyYmx6eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute animated illustration">
-            </div>
-            <div class = "buttons">
-                <button class="btn" id = "yesButton" onclick="nextPage()">Yes</button>
-                <button class="btn" id="noButton" onmouseover="moveButton()" onclick="moveButton()">No</button>
-                <script>
-                    function nextPage() {
-                        window.location.href = "yes.html";
-                    }
-                    
-                    function moveButton() {
-                        var x = Math.random() * (window.innerWidth - document.getElementById('noButton').offsetWidth) - 85;
-                        var y = Math.random() * (window.innerHeight - document.getElementById('noButton').offsetHeight) - 48;
-                        document.getElementById('noButton').style.left = `${x}px`;
-                        document.getElementById('noButton').style.top = `${y}px`;
-                    }
-                </script> 
-            </div>
-        </div>
-       
-    </body> 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="A tiny website with one very important question 💌">
+  <title>A little question for you 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="sparkle-field" aria-hidden="true"></div>
+  <main class="page-shell">
+    <div class="top-note"><span class="note-dot"></span> A tiny invitation, made with a lot of heart</div>
+    <section class="invite-card" aria-labelledby="question">
+      <div class="card-stamp">♡</div>
+      <div class="eyebrow">HEY, YOU! <span>✦</span></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-heart">♥</div><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span>
+        <span class="tiny-heart heart-a">♥</span><span class="tiny-heart heart-b">♥</span>
+      </div>
+      <p class="pre-title">I've been meaning to ask you something...</p>
+      <h1 id="question">Would you make<br><em>my day</em> a little sweeter?</h1>
+      <p class="sub-copy">How about a coffee date with me? ☕<br><span>Good coffee, silly conversations & a little magic.</span></p>
+      <div class="date-pill"><span>♡</span> TOMORROW, IF YOU'RE FREE <span>♡</span></div>
+      <div class="choice-area">
+        <button class="yes-button" id="yesButton" type="button">
+          <span>YES, LET'S GO!</span><span class="button-heart">♥</span>
+        </button>
+        <button class="no-button" id="noButton" type="button">Maybe not 🙈</button>
+      </div>
+      <p class="tiny-footnote" id="footnote">P.S. There's absolutely no pressure. Just hoping for a little yes. 💌</p>
+      <div class="card-bottom">MADE WITH <span>♥</span> AND A LITTLE COURAGE</div>
+    </section>
+    <p class="outside-note">Whatever your answer, you're still pretty wonderful. ✨</p>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const noButton = document.querySelector("#noButton");
+    const yesButton = document.querySelector("#yesButton");
+    const footnote = document.querySelector("#footnote");
+    const toast = document.querySelector("#toast");
+    const playfulLines = [
+      "Oops, that button got shy! 🙈",
+      "Are you sure? Coffee is calling ☕",
+      "The little button is playing hide & seek 💗",
+      "I'll bring the good conversation, promise! ✨",
+      "One tiny yes could make my day 🥹"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const margin = 18;
+      const maxX = Math.max(margin, window.innerWidth - noButton.offsetWidth - margin);
+      const maxY = Math.max(margin, window.innerHeight - noButton.offsetHeight - margin);
+      noButton.classList.add("is-floating");
+      noButton.style.left = margin + Math.random() * (maxX - margin) + "px";
+      noButton.style.top = margin + Math.random() * (maxY - margin) + "px";
+      footnote.textContent = playfulLines[dodgeCount % playfulLines.length];
+      dodgeCount++;
+    }
+
+    noButton.addEventListener("pointerenter", dodgeButton);
+    noButton.addEventListener("click", () => {
+      toast.textContent = "That's okay — only if you want to. 💗";
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    function makeConfetti() {
+      const symbols = ["♥", "✦", "✧", "♡", "✿"];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * .8 + "s";
+        piece.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 3200);
+      }
+    }
+
+    yesButton.addEventListener("click", () => {
+      yesButton.disabled = true;
+      makeConfetti();
+      document.body.classList.add("celebrating");
+      window.setTimeout(() => { window.location.href = "yes.html"; }, 950);
+    });
+
+    const sparkleField = document.querySelector(".sparkle-field");
+    for (let i = 0; i < 24; i++) {
+      const star = document.createElement("span");
+      star.className = "background-star";
+      star.textContent = i % 2 ? "✧" : "·";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 4 + "s";
+      sparkleField.appendChild(star);
+    }
+  </script>
+</body>
 </html>
