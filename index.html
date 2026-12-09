@@ -1,31 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
-  <meta name="description" content="A little coffee date invitation made with love.">
-  <title>A little question for you 💗</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5"><title>A little question for you 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <div class="sparkle-field" aria-hidden="true"></div>
-  <div class="petal-layer" aria-hidden="true"></div>
+  <div class="sparkle-field" aria-hidden="true"></div><div class="petal-layer" aria-hidden="true"></div>
   <main class="page-shell">
     <div class="top-note"><span class="note-dot"></span> A tiny invitation, made with a lot of heart <span class="note-star">✧</span></div>
     <section class="invite-card" aria-labelledby="question">
-      <div class="card-stamp">♡</div>
-      <div class="corner-flower flower-left">✿</div><div class="corner-flower flower-right">✿</div>
+      <div class="card-stamp">♡</div><div class="corner-flower flower-left">✿</div><div class="corner-flower flower-right">✿</div>
       <div class="eyebrow">A SPECIAL QUESTION <span>✦</span></div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-heart">♥</div><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span>
-        <span class="tiny-heart heart-a">♥</span><span class="tiny-heart heart-b">♥</span>
-      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-heart">♥</div><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span><span class="tiny-heart heart-a">♥</span><span class="tiny-heart heart-b">♥</span></div>
       <p class="pre-title">I've been saving a little question just for you...</p>
       <h1 id="question">Would you make<br><em>my day</em> a little sweeter?</h1>
       <p class="sub-copy">I'd love to take you on a coffee date. ☕<br><span>One cozy café, endless conversations & your favourite dessert.</span></p>
@@ -43,59 +33,50 @@
   <script>
     const noButton = document.querySelector("#noButton");
     const yesButton = document.querySelector("#yesButton");
-    const choiceArea = document.querySelector("#choiceArea");
     const footnote = document.querySelector("#footnote");
     const toast = document.querySelector("#toast");
     const playfulLines = [
       "Hehe! That little button is feeling shy. 🙈",
-      "Wait... coffee and cake are part of the deal! ☕🍰",
+      "Coffee and cake are part of the deal! ☕🍰",
       "I promise to bring my best jokes. (They're questionable.) 😄",
       "Just one more tiny dodge... 💗",
-      "Okay, you caught me! The choice is yours. 💌"
+      "You are persistent! But this button is a professional escape artist. 💌"
     ];
     let dodgeCount = 0;
-    const maxDodges = 5;
 
-    function dodgeButton() {
-      if (dodgeCount >= maxDodges) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      dodgeCount++;
-      const rect = choiceArea.getBoundingClientRect();
-      const buttonWidth = noButton.offsetWidth;
-      const buttonHeight = noButton.offsetHeight;
-      const padding = 8;
-      const maxX = Math.max(padding, window.innerWidth - buttonWidth - padding);
-      const maxY = Math.max(padding, window.innerHeight - buttonHeight - padding);
-      const x = padding + Math.random() * (maxX - padding);
-      const y = padding + Math.random() * (maxY - padding);
-
+    function dodgeButton(event) {
+      if (event && event.type === "click") event.preventDefault();
+      const gap = 12;
+      const maxX = Math.max(gap, window.innerWidth - noButton.offsetWidth - gap);
+      const maxY = Math.max(gap, window.innerHeight - noButton.offsetHeight - gap);
+      const x = gap + Math.random() * Math.max(0, maxX - gap);
+      const y = gap + Math.random() * Math.max(0, maxY - gap);
       noButton.classList.add("is-floating");
       noButton.style.left = Math.min(x, maxX) + "px";
       noButton.style.top = Math.min(y, maxY) + "px";
-      footnote.textContent = playfulLines[dodgeCount - 1];
-
-      if (dodgeCount === maxDodges) {
-        window.setTimeout(() => {
-          noButton.classList.remove("is-floating");
-          noButton.style.left = "";
-          noButton.style.top = "";
-          noButton.classList.add("has-returned");
-          footnote.textContent = "You win! 😂 The No button is back. Pick whichever feels right. 💗";
-        }, 700);
-      }
+      noButton.style.transform = "none";
+      footnote.textContent = playfulLines[dodgeCount % playfulLines.length];
+      dodgeCount++;
     }
 
+    // The No button keeps escaping forever. Pointer, touch and click all trigger a dodge.
     noButton.addEventListener("pointerenter", dodgeButton);
-    noButton.addEventListener("click", () => {
-      toast.textContent = "That's completely okay. Thanks for being honest. 💗";
-      toast.classList.add("show");
-      window.setTimeout(() => toast.classList.remove("show"), 2600);
+    noButton.addEventListener("pointerdown", dodgeButton);
+    noButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      dodgeButton(event);
+    });
+    window.addEventListener("resize", () => {
+      if (!noButton.classList.contains("is-floating")) return;
+      const maxX = Math.max(12, window.innerWidth - noButton.offsetWidth - 12);
+      const maxY = Math.max(12, window.innerHeight - noButton.offsetHeight - 12);
+      noButton.style.left = Math.min(parseFloat(noButton.style.left) || 12, maxX) + "px";
+      noButton.style.top = Math.min(parseFloat(noButton.style.top) || 12, maxY) + "px";
     });
 
     function makeConfetti() {
       const symbols = ["♥", "✦", "✧", "♡", "✿", "❀"];
-      for (let i = 0; i < 55; i++) {
+      for (let i = 0; i < 60; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti";
         piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
@@ -124,13 +105,11 @@
       star.style.animationDelay = Math.random() * 4 + "s";
       sparkleField.appendChild(star);
     }
-
     const petalLayer = document.querySelector(".petal-layer");
     const petals = ["✿", "❀", "♡", "✧"];
     for (let i = 0; i < 12; i++) {
       const petal = document.createElement("span");
-      petal.className = "petal";
-      petal.textContent = petals[i % petals.length];
+      petal.className = "petal"; petal.textContent = petals[i % petals.length];
       petal.style.left = Math.random() * 100 + "%";
       petal.style.animationDelay = Math.random() * 12 + "s";
       petal.style.animationDuration = (10 + Math.random() * 9) + "s";
