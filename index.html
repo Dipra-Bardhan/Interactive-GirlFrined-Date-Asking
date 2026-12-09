@@ -1,120 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5"><title>A little question for you 💗</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <div class="sparkle-field" aria-hidden="true"></div><div class="petal-layer" aria-hidden="true"></div>
-  <main class="page-shell">
-    <div class="top-note"><span class="note-dot"></span> A tiny invitation, made with a lot of heart <span class="note-star">✧</span></div>
-    <section class="invite-card" aria-labelledby="question">
-      <div class="card-stamp">♡</div><div class="corner-flower flower-left">✿</div><div class="corner-flower flower-right">✿</div>
-      <div class="eyebrow">A SPECIAL QUESTION <span>✦</span></div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-heart">♥</div><span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span><span class="tiny-heart heart-a">♥</span><span class="tiny-heart heart-b">♥</span></div>
-      <p class="pre-title">I've been saving a little question just for you...</p>
-      <h1 id="question">Would you make<br><em>my day</em> a little sweeter?</h1>
-      <p class="sub-copy">I'd love to take you on a coffee date. ☕<br><span>One cozy café, endless conversations & your favourite dessert.</span></p>
-      <div class="date-pill"><span>♡</span> TOMORROW, IF YOU'RE FREE <span>♡</span></div>
-      <div class="choice-area" id="choiceArea">
-        <button class="yes-button" id="yesButton" type="button"><span>YES, LET'S GO!</span><span class="button-heart">♥</span></button>
-        <button class="no-button" id="noButton" type="button">Maybe not 🙈</button>
-      </div>
-      <p class="tiny-footnote" id="footnote" aria-live="polite">P.S. No pressure at all. A genuine answer is always the sweetest. 💌</p>
-      <div class="card-bottom">MADE WITH <span>♥</span> AND A LITTLE COURAGE</div>
-    </section>
-    <p class="outside-note">Whatever your answer, you're still pretty wonderful. <span>✧</span></p>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    const noButton = document.querySelector("#noButton");
-    const yesButton = document.querySelector("#yesButton");
-    const footnote = document.querySelector("#footnote");
-    const toast = document.querySelector("#toast");
-    const playfulLines = [
-      "Hehe! That little button is feeling shy. 🙈",
-      "Coffee and cake are part of the deal! ☕🍰",
-      "I promise to bring my best jokes. (They're questionable.) 😄",
-      "Just one more tiny dodge... 💗",
-      "You are persistent! But this button is a professional escape artist. 💌"
-    ];
-    let dodgeCount = 0;
-
-    function dodgeButton(event) {
-      if (event && event.type === "click") event.preventDefault();
-      const gap = 12;
-      const maxX = Math.max(gap, window.innerWidth - noButton.offsetWidth - gap);
-      const maxY = Math.max(gap, window.innerHeight - noButton.offsetHeight - gap);
-      const x = gap + Math.random() * Math.max(0, maxX - gap);
-      const y = gap + Math.random() * Math.max(0, maxY - gap);
-      noButton.classList.add("is-floating");
-      noButton.style.left = Math.min(x, maxX) + "px";
-      noButton.style.top = Math.min(y, maxY) + "px";
-      noButton.style.transform = "none";
-      footnote.textContent = playfulLines[dodgeCount % playfulLines.length];
-      dodgeCount++;
-    }
-
-    // The No button keeps escaping forever. Pointer, touch and click all trigger a dodge.
-    noButton.addEventListener("pointerenter", dodgeButton);
-    noButton.addEventListener("pointerdown", dodgeButton);
-    noButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      dodgeButton(event);
-    });
-    window.addEventListener("resize", () => {
-      if (!noButton.classList.contains("is-floating")) return;
-      const maxX = Math.max(12, window.innerWidth - noButton.offsetWidth - 12);
-      const maxY = Math.max(12, window.innerHeight - noButton.offsetHeight - 12);
-      noButton.style.left = Math.min(parseFloat(noButton.style.left) || 12, maxX) + "px";
-      noButton.style.top = Math.min(parseFloat(noButton.style.top) || 12, maxY) + "px";
-    });
-
-    function makeConfetti() {
-      const symbols = ["♥", "✦", "✧", "♡", "✿", "❀"];
-      for (let i = 0; i < 60; i++) {
-        const piece = document.createElement("span");
-        piece.className = "confetti";
-        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.animationDelay = Math.random() * .7 + "s";
-        piece.style.setProperty("--drift", (Math.random() * 200 - 100) + "px");
-        document.body.appendChild(piece);
-        window.setTimeout(() => piece.remove(), 3400);
-      }
-    }
-
-    yesButton.addEventListener("click", () => {
-      yesButton.disabled = true;
-      makeConfetti();
-      document.body.classList.add("celebrating");
-      window.setTimeout(() => { window.location.href = "yes.html"; }, 950);
-    });
-
-    const sparkleField = document.querySelector(".sparkle-field");
-    for (let i = 0; i < 30; i++) {
-      const star = document.createElement("span");
-      star.className = "background-star";
-      star.textContent = i % 2 ? "✧" : "·";
-      star.style.left = Math.random() * 100 + "%";
-      star.style.top = Math.random() * 100 + "%";
-      star.style.animationDelay = Math.random() * 4 + "s";
-      sparkleField.appendChild(star);
-    }
-    const petalLayer = document.querySelector(".petal-layer");
-    const petals = ["✿", "❀", "♡", "✧"];
-    for (let i = 0; i < 12; i++) {
-      const petal = document.createElement("span");
-      petal.className = "petal"; petal.textContent = petals[i % petals.length];
-      petal.style.left = Math.random() * 100 + "%";
-      petal.style.animationDelay = Math.random() * 12 + "s";
-      petal.style.animationDuration = (10 + Math.random() * 9) + "s";
-      petalLayer.appendChild(petal);
-    }
-  </script>
-</body>
+    <head>
+        <link rel="stylesheet" href="./styles.css">
+        
+    </head> 
+    <body>
+        <div class="container">
+            <div >
+                <h1 class = "header_text">Do you wanna go out with me?</h1>
+                <h1 class = "header_text">Are you free tommorow?</h1>
+            </div>
+            <div class="gif_container">
+                <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDdtZ2JiZDR0a3lvMWF4OG8yc3p6Ymdvd3g2d245amdveDhyYmx6eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute animated illustration">
+            </div>
+            <div class = "buttons">
+                <button class="btn" id = "yesButton" onclick="nextPage()">Yes</button>
+                <button class="btn" id="noButton" onmouseover="moveButton()" onclick="moveButton()">No</button>
+                <script>
+                    function nextPage() {
+                        window.location.href = "yes.html";
+                    }
+                    
+                    function moveButton() {
+                        var x = Math.random() * (window.innerWidth - document.getElementById('noButton').offsetWidth) - 85;
+                        var y = Math.random() * (window.innerHeight - document.getElementById('noButton').offsetHeight) - 48;
+                        document.getElementById('noButton').style.left = `${x}px`;
+                        document.getElementById('noButton').style.top = `${y}px`;
+                    }
+                </script> 
+            </div>
+        </div>
+       
+    </body> 
 </html>
